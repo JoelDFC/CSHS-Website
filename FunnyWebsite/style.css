@@ -1,27 +1,38 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 body
 {
-    background-color: rgb(15,15,15);
+    /*background-color: rgb(15,15,15);*/
+    background-color: white;
+    margin: 0;
+    padding: 0;
 }
 
 
 .title
 {
     color: white;
-    font-size: 100px;
-    text-align: center;
+    font-size: 70px;
+    text-align: left;
 }
 
 
 
 
-button
+#rick-roll
 {
-    align-items: center;
-    text-align: right;
     border-style: dotted;
     font-size: 20px;
-
     color: white;
+    background-color: blue;
+}
+
+.main-header
+{
     background-color: blue;
 }
 
