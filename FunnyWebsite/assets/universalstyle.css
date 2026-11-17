@@ -1,0 +1,22 @@
+#top-bar
+{
+    display: flex;
+    justify-content: space-around;
+    height: 10vh;
+    background-color: lightblue;
+    align-items: center;
+}
+
+#logo 
+{
+    height: 100%;
+    width: auto;
+}
+
+body
+{
+    /*background-color: rgb(15,15,15);*/
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
