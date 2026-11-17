@@ -1,1 +1,7 @@
-beans indeed
+instructions to run server:
+execute the startserver.bat file
+it goes to the directory where the file was run from
+then nodes the server.js
+once run, the server exists in the created command prompt 
+so it will terminate if you close it
+to access the site, visit http://localhost:6767
