@@ -44,9 +44,7 @@ button
     font-size: 20px;
     border-style: solid;
     border-color: white;
-    border-width: 2px;
-    border-left-width: 1px;
-    border-right-width: 1px;
+    border-width: 1px;
     padding: 10px;
 }
 
