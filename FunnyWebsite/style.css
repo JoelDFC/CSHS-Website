@@ -1,0 +1,57 @@
+body
+{
+    background-color: rgb(15,15,15);
+}
+
+
+.title
+{
+    color: white;
+    font-size: 100px;
+    text-align: center;
+}
+
+
+
+
+button
+{
+    align-items: center;
+    text-align: right;
+    border-style: dotted;
+    font-size: 20px;
+
+    color: white;
+    background-color: blue;
+}
+
+.header-nav
+{
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+}
+.header-nav-list
+{
+    list-style-type: none;
+    display: flex;
+
+
+}
+.header-nav-link
+{
+    background-color: blue;
+    font-size: 20px;
+    border-style: solid;
+    border-color: white;
+    border-width: 2px;
+    border-left-width: 1px;
+    border-right-width: 1px;
+    padding: 10px;
+}
+
+.header-nav-link a
+{
+
+    color: white;
+}
