@@ -1,4 +1,4 @@
-const button = document.getElementById('rick roll')
+const button = document.getElementById('rick-roll')
 
 
 
