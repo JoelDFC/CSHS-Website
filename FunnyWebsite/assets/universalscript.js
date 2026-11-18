@@ -1,3 +1,6 @@
+const sqlite = require("better-sqlite3")("users.db");
+
+
 const homebutton = document.getElementById('home-button');
 homebutton.addEventListener('click', () => {
     window.location.assign("/");
