@@ -1,16 +1,15 @@
-// SQLITE
-const sqlite = require("better-sqlite3");
-const db = new Database("users.db");
-db.exec(`
-    CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT UNIQUE NOT NULL
-    )
-`);
+// LOAD HTML FILE
+function loadFile(file, element) // string file path, string element id
+{
+    fetch(file).then(rawfile => rawfile.text()).then(text => document.getElementById(element).innerHTML = text);
+}
+
+loadFile("/static/universaltop.html", 'top-placeholder');
 
 // ARGON2
 const argon2 = require("argon2");
-hashSettings = {
+hashSettings = 
+{
     type: argon2.argon2id, // best type
     memoryCost: 1024, // # of kB
     timeCost: 3, // # of iterations
@@ -24,6 +23,21 @@ function verify(hash, password) // boolean (true = match)
 {
     return argon2.verify(hash, password);
 }
+
+// Submit signin button
+const submitsignin = document.getElementById('submit-signin');
+submitsignin.addEventListener('click', () => {
+    username = document.getElementById('username-input').value;
+    passwordstr = document.getElementById('password-input').value;
+    hashstr = hash(passwordstr);
+    console.log(username);
+    console.log(passwordstr);
+    console.log(hashstr);
+
+    // if server accepts
+    document.getElementById('signed-in').classList.remove("hidden");
+    document.getElementById('sign-in').classList.add("hidden");
+});
 
 // NAV BUTTONS
 const homebutton = document.getElementById('home-button');

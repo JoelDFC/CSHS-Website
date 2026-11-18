@@ -1,9 +1,19 @@
 console.log("server initialized");
 
+// SQLITE
+const Database = require("better-sqlite3");
+const db = new Database("users.db");
+db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    username TEXT UNIQUE NOT NULL
+    )
+`);
+
+// EXPRESS
 const path = require("path");
 const express = require("express");
 const { createServer } = require("http");
-
 const app = express();
 const httpServer = createServer(app);
 
