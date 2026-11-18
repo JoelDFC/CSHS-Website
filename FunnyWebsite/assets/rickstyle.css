@@ -1,0 +1,25 @@
+#main
+{
+    display: flex;
+    flex-direction: column;
+}
+#info-bar
+{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-content: center;
+}
+#leaderboard
+{
+    outline-color: black;
+    outline-width: 1px;
+}
+#leaderboard tr:nth-child(odd)
+{
+    background-color: lightgray;
+}
+.score
+{
+    text-align: center;
+}

@@ -9,34 +9,11 @@
     box-sizing: border-box;
 }
 
-#top-bar
-{
-    display: flex;
-    justify-content: space-around;
-    height: 10vh;
-    background-color: lightblue;
-    align-items: center;
-}
-
-#logo 
-{
-    height: 100%;
-    width: auto;
-}
-
 .title
 {
     color: white;
     font-size: 70px;
     text-align: left;
-}
-
-body
-{
-    /*background-color: rgb(15,15,15);*/
-    background-color: white;
-    margin: 0;
-    padding: 0;
 }
 
 #home
