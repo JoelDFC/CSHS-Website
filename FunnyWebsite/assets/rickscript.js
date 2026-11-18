@@ -1,4 +1,4 @@
-linkbutton = document.getElementById('link-button');
+const linkbutton = document.getElementById('link-button');
 linkbutton.addEventListener('click', () => 
 {
     navigator.clipboard.writeText("clipboard test");
