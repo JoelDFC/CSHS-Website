@@ -8,7 +8,7 @@ to access the site, visit http://localhost:6767
 
 to run it on the codespaces:
 go to terminal and
-cd FunnyServer
+cd FunnyWebsite
 node server.js
 then it will popup on the bottom right
 that it was started
