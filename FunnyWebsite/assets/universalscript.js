@@ -13,6 +13,7 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
     const submitsignin = document.getElementById('submit-signin');
     submitsignin.addEventListener('click', () => {
         document.getElementById('submit-loading').classList.remove("hidden");
+        document.getElementById('username-taken').classList.add("hidden");
         usernamestr = document.getElementById('username-input').value;
         passwordstr = document.getElementById('password-input').value;
         let json = {
@@ -32,6 +33,7 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
                 document.getElementById('signed-in-message').innerText += usernamestr;
             } else {
                 console.log("login not accepted");
+                document.getElementById('username-taken').classList.remove("hidden");
             }
         });
         document.getElementById('submit-loading').classList.add("hidden");
