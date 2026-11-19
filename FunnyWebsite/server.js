@@ -12,7 +12,7 @@ db.exec(`
     )
 `);
 
-function addUser(username, hash) // returns boolean (is accepted)
+function addUser(username, hash) // returns json with accepted (boolean) and id (int)
 {
     console.log(hash);
     let selection = db.prepare(`
@@ -21,7 +21,7 @@ function addUser(username, hash) // returns boolean (is accepted)
         WHERE username LIKE ?
         `);
     result = selection.get(username);
-    console.log("result: " + result);
+    console.log("matching usernames: " + result);
     if (result === undefined)
     {
         let insertion = db.prepare(`
@@ -30,10 +30,27 @@ function addUser(username, hash) // returns boolean (is accepted)
             `);
         insertion.run(username, hash);
         console.log("login accepted");
-        return true;
+        let idSelection = db.prepare(`
+            SELECT *
+            FROM users
+            WHERE username = ?
+            `); // SERVER SENDS UN INSTEAD OF ID
+        let user = idSelection.get(username);
+        console.log("username: " + username);
+        console.log("user object: " + user);
+        console.log("user object.username: " + user.username);
+        console.log("user object.id: " + user.id);
+        
+        return {
+            accepted: true,
+            username: user.username,
+            id: user.id
+        }
     } else {
         console.log("login rejected");
-        return false;
+        return {
+            accepted: false,
+        }
     }
 }
 
@@ -91,8 +108,12 @@ app.get("/rickrollinationisms", (req, res) => {
 app.post("/submit", async (req, res) => {
     console.log(req.body);
     hashed = await hash(req.body.password);
+    addUserJSON = addUser(req.body.username, hashed);
+
     res.send({
-        accepted: addUser(req.body.username, hashed)
+        accepted: addUserJSON.accepted,
+        id: addUserJSON.id,
+        username: addUserJSON.username
     });
 });
 httpServer.listen(6767);
