@@ -8,20 +8,33 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
 {
     // the elements don't exist until file is loaded
     // so these lines must go in the .then()
-    
+
     // Submit signin button
     const submitsignin = document.getElementById('submit-signin');
     submitsignin.addEventListener('click', () => {
-        username = document.getElementById('username-input').value;
+        document.getElementById('submit-loading').classList.remove("hidden");
+        usernamestr = document.getElementById('username-input').value;
         passwordstr = document.getElementById('password-input').value;
-        hashstr = hash(passwordstr);
-        console.log(username);
-        console.log(passwordstr);
-        console.log(hashstr);
-
-        // if server accepts
-        document.getElementById('signed-in').classList.remove("hidden");
-        document.getElementById('sign-in').classList.add("hidden");
+        let json = {
+            username: usernamestr,
+            password: passwordstr
+        }
+        fetch("/submit", {
+            method: "POST", 
+            headers: {"Content-Type": "application/json"}, 
+            body: JSON.stringify(json)
+        }).then(rawresponse => rawresponse.json()).then(response => {
+            console.log(response);
+            if (response.accepted)
+            {
+                document.getElementById('signed-in').classList.remove("hidden");
+                document.getElementById('sign-in').classList.add("hidden");
+                document.getElementById('signed-in-message').innerText += usernamestr;
+            } else {
+                console.log("login not accepted");
+            }
+        });
+        document.getElementById('submit-loading').classList.add("hidden");
     });
 
     // NAV BUTTONS
@@ -55,27 +68,3 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
         window.location.assign("/tag");
     });
 });
-
-// ARGON2
-// FIX: import using request rather than require because require is for node
-/*
-const argon2 = require("argon2");
-hashSettings = 
-{
-    type: argon2.argon2id, // best type
-    memoryCost: 1024, // # of kB
-    timeCost: 3, // # of iterations
-    parallelism: 1 // threads
-}
-function hash(password) // string
-{
-    return argon2.hash(password, hashSettings);
-}
-function verify(hash, password) // boolean (true = match)
-{
-    return argon2.verify(hash, password);
-}
-*/
-
-
-
