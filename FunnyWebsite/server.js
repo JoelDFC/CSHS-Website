@@ -12,6 +12,24 @@ db.exec(`
     )
 `);
 
+// ARGON2
+const argon2 = require("argon2");
+hashSettings = 
+{
+    type: argon2.argon2id, // best type
+    memoryCost: 1024, // # of kB
+    timeCost: 3, // # of iterations
+    parallelism: 1 // threads
+}
+async function hash(password) // string input & output
+{
+    return await argon2.hash(password, hashSettings);
+}
+async function verify(hash, password) // string inputs, returns boolean (true = match)
+{
+    return await argon2.verify(hash, password);
+}
+
 function addUser(username, hash) // returns json with accepted (boolean) and id (int)
 {
     console.log(hash);
@@ -47,6 +65,7 @@ function addUser(username, hash) // returns json with accepted (boolean) and id 
             id: user.id
         }
     } else {
+        //TODO verify password hash
         console.log("login rejected");
         return {
             accepted: false,
@@ -55,23 +74,6 @@ function addUser(username, hash) // returns json with accepted (boolean) and id 
 }
 
 
-// ARGON2
-const argon2 = require("argon2");
-hashSettings = 
-{
-    type: argon2.argon2id, // best type
-    memoryCost: 1024, // # of kB
-    timeCost: 3, // # of iterations
-    parallelism: 1 // threads
-}
-async function hash(password) // string input & output
-{
-    return await argon2.hash(password, hashSettings);
-}
-async function verify(hash, password) // string inputs, returns boolean (true = match)
-{
-    return await argon2.verify(hash, password);
-}
 
 // EXPRESS
 const path = require("path");
@@ -108,7 +110,7 @@ app.get("/rickrollinationisms", (req, res) => {
 app.post("/submit", async (req, res) => {
     console.log(req.body);
     hashed = await hash(req.body.password);
-    addUserJSON = addUser(req.body.username, hashed);
+    addUserJSON = addUser(req.body.username, hashed); // hash needs to happen within addUser (may need to adjust async headers)
 
     res.send({
         accepted: addUserJSON.accepted,

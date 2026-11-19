@@ -37,6 +37,7 @@ function deleteCookie(name)
 {
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }
+
 loadFile("/static/universaltop.html", 'top-placeholder').then(() => 
 {
     // stuff that happens after the page is fully loaded
@@ -49,7 +50,6 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
         document.getElementById('signed-in').classList.remove("hidden");
         document.getElementById('signed-in-message').innerText += " " + cookieVal;
     }
-
 
     // Submit signin button
     const submitsignin = document.getElementById('submit-signin');
@@ -89,33 +89,17 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
     });
 
     // NAV BUTTONS
-    const homebutton = document.getElementById('home-button');
-    homebutton.addEventListener('click', () => {
-        window.location.assign("/");
-    });
-
-    const joelbutton = document.getElementById('joel-button');
-    joelbutton.addEventListener('click', () => {
-        window.location.assign("/joel");
-    });
-
-    const cadbutton = document.getElementById('cad-button');
-    cadbutton.addEventListener('click', () => {
-        window.location.assign("/cad");
-    });
-
-    const walkbutton = document.getElementById('walk-button');
-    walkbutton.addEventListener('click', () => {
-        window.location.assign("/walk");
-    });
-
-    const mathbutton = document.getElementById('math-button');
-    mathbutton.addEventListener('click', () => {
-        window.location.assign("/math");
-    });
-
-    const tagbutton = document.getElementById('tag-button');
-    tagbutton.addEventListener('click', () => {
-        window.location.assign("/tag");
-    });
+    function assignButtonToPage(id, page)
+    {
+        let button = document.getElementById(id);
+        button.addEventListener('click', () => {
+            window.location.assign(page);
+        });
+    }
+    assignButtonToPage('home-button', "/");
+    assignButtonToPage('joel-button', "/joel");
+    assignButtonToPage('cad-button', "/cad");
+    assignButtonToPage('walk-button', "/walk");
+    assignButtonToPage('math-button', "/math");
+    assignButtonToPage('tag-button', "/tag");
 });
