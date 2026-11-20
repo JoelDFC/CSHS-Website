@@ -4,15 +4,16 @@
     <div id="sign-in">
         <h2>Sign in:</h2>
         <label>Username:</label>
-        <input id="username-input">
+        <input id="username-input" maxlength="20">
         <label>Password:</label>
-        <input id="password-input" type="password">
+        <input id="password-input" type="password" maxlength="20">
         <button id="submit-signin">Submit</button>
         <p id="submit-loading" class="hidden">...</p>
         <p id="login-failed" style="color: red" class="hidden">login failed</p>
     </div>
     <div id="signed-in" class="hidden">
-        <pi id="signed-in-message">signed in as: </p>
+        <p id="signed-in-message">Signed in as: </p>
+        <button id="sign-out-button">Sign out</button>
     </div>
 </div>
 

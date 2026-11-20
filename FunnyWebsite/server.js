@@ -1,5 +1,15 @@
 console.log("server initialized");
 
+// EXPRESS
+const path = require("path");
+const express = require("express");
+const { createServer } = require("http");
+const app = express();
+app.use(express.json());
+const httpServer = createServer(app);
+
+app.use("/static", express.static("assets"));
+
 // SQLITE
 const Database = require("better-sqlite3");
 const db = new Database("users.db");
@@ -25,14 +35,14 @@ async function hash(password) // string input & output
 {
     return await argon2.hash(password, hashSettings);
 }
+// stored hash, submitted password
 async function verify(hash, password) // string inputs, returns boolean (true = match)
 {
     return await argon2.verify(hash, password);
 }
 
-function addUser(username, hash) // returns json with accepted (boolean) and id (int)
+async function login(username, password) // returns json with accepted (boolean), username (str), and id (int)
 {
-    console.log(hash);
     let selection = db.prepare(`
         SELECT *
         FROM users
@@ -42,48 +52,52 @@ function addUser(username, hash) // returns json with accepted (boolean) and id 
     console.log("matching usernames: " + result);
     if (result === undefined)
     {
+        //create new user
         let insertion = db.prepare(`
             INSERT INTO users (username, hash, rickrolls)
             VALUES (?, ?, 0)
             `);
-        insertion.run(username, hash);
-        console.log("login accepted");
+        insertion.run(username, await hash(password));
+        console.log("login accepted - user created");
         let idSelection = db.prepare(`
             SELECT *
             FROM users
             WHERE username = ?
-            `); // SERVER SENDS UN INSTEAD OF ID
+            `);
         let user = idSelection.get(username);
-        console.log("username: " + username);
-        console.log("user object: " + user);
-        console.log("user object.username: " + user.username);
-        console.log("user object.id: " + user.id);
-        
         return {
-            accepted: true,
+            accepted: 1,
             username: user.username,
             id: user.id
-        }
+        };
     } else {
-        //TODO verify password hash
-        console.log("login rejected");
-        return {
-            accepted: false,
+        //verify password hash
+        let idSelection = db.prepare(`
+            SELECT *
+            FROM users
+            WHERE username = ?
+            `);
+        let user = idSelection.get(username);
+        console.log("stored hash: " + user.hash);
+        console.log("entered password: " + password);
+        if (await verify(user.hash, password)){
+            console.log("login accepted - user exists");
+            return {
+                accepted: 1,
+                username: username,
+                id: user.id
+            };
+        } else {
+            //incorrect password
+            console.log("login rejected");
+            return {
+                accepted: 0
+            };
         }
     }
 }
 
 
-
-// EXPRESS
-const path = require("path");
-const express = require("express");
-const { createServer } = require("http");
-const app = express();
-app.use(express.json());
-const httpServer = createServer(app);
-
-app.use("/static", express.static("assets"));
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
@@ -108,14 +122,12 @@ app.get("/rickrollinationisms", (req, res) => {
 });
 
 app.post("/submit", async (req, res) => {
-    console.log(req.body);
-    hashed = await hash(req.body.password);
-    addUserJSON = addUser(req.body.username, hashed); // hash needs to happen within addUser (may need to adjust async headers)
-
-    res.send({
-        accepted: addUserJSON.accepted,
-        id: addUserJSON.id,
-        username: addUserJSON.username
+    loginJSON = await login(req.body.username, req.body.password);
+    console.log("login JSON: " + JSON.stringify(loginJSON));
+    res.json({
+        accepted: loginJSON.accepted,
+        id: loginJSON.id,
+        username: loginJSON.username
     });
 });
 httpServer.listen(6767);

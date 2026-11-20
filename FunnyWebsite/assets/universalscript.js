@@ -67,17 +67,18 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
             method: "POST", 
             headers: {"Content-Type": "application/json"}, 
             body: JSON.stringify(json)
-        }).then(rawresponse => rawresponse.json()).then(response => 
+        }).then(rawresponse => {console.log("raw response: " + rawresponse); return rawresponse.json()}).then(response =>
         {
-            console.log("response: " + response);
+            console.log("response json: " + JSON.stringify(response));
+            console.log(typeof(response));
             console.log("accepted: " + response.accepted);
+            console.log("username: " + response.username);
+            console.log("id: " + response.id);
             if (response.accepted)
             {
-                console.log("username: " + response.username);
-                console.log("id: " + response.id);
                 document.getElementById('signed-in').classList.remove("hidden");
                 document.getElementById('sign-in').classList.add("hidden");
-                document.getElementById('signed-in-message').innerText += " " + usernamestr;
+                document.getElementById('signed-in-message').innerText = "Signed in as: " + usernamestr;
                 addPersistentCookie("username", response.username);
                 addPersistentCookie("id", response.id);
                 console.log("cookie username: " + getCookieValue("username"));
@@ -87,6 +88,16 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
         });
         document.getElementById('submit-loading').classList.add("hidden");
     });
+
+    // SIGN OUT BUTTON
+    const signoutbutton = document.getElementById("sign-out-button");
+    signoutbutton.addEventListener('click', () => {
+        document.getElementById('sign-in').classList.remove("hidden");
+        document.getElementById('signed-in').classList.add("hidden");
+        deleteCookie("username");
+        deleteCookie("id");
+    });
+
 
     // NAV BUTTONS
     function assignButtonToPage(id, page)
