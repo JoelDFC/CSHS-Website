@@ -1,10 +1,11 @@
 #top-bar
 {
     display: flex;
-    justify-content: space-around;
+    justify-content: space-between;
     height: 10vh;
     background-color: lightblue;
     align-items: center;
+    padding: 0px 5px;
 }
 
 #logo 
@@ -21,11 +22,6 @@ body
     padding: 0;
 }
 
-.hidden
-{
-    display: none;
-}
-
 #nav-bar
 {
     display: flex;
@@ -38,4 +34,9 @@ body
 {
     background-color: cadetblue;
     font-size: 16px;
+}
+
+.hidden
+{
+    display: none;
 }

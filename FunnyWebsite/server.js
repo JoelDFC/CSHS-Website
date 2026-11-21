@@ -98,7 +98,6 @@ async function login(username, password) // returns json with accepted (boolean)
 }
 
 
-
 app.get("/", (req, res) => {
     res.sendFile(path.join(__dirname, "index.html"));
 });
@@ -120,6 +119,9 @@ app.get("/tag", (req, res) => {
 app.get("/rickrollinationisms", (req, res) => {
     res.sendFile(path.join(__dirname, "rick.html"));
 });
+app.get("/get-pushed", (req, res) => {
+    res.sendFile(path.join(__dirname, "rickroll.html"));
+});
 
 app.post("/submit", async (req, res) => {
     loginJSON = await login(req.body.username, req.body.password);
@@ -129,5 +131,34 @@ app.post("/submit", async (req, res) => {
         id: loginJSON.id,
         username: loginJSON.username
     });
+});
+app.post("/rolled", (req, res) => {
+    let id = req.body.id;
+    let action = db.prepare(`
+        UPDATE users
+        SET rickrolls = rickrolls + 1
+        WHERE id = ?
+        `);
+    action.run(id);
+    let selection = db.prepare(`
+        SELECT * FROM users
+        WHERE id = ?
+        `);
+    let user = selection.get(id);
+    let username = user.username;
+    console.log(username + " got a rickroll");
+        res.json({
+            username: username
+        });
+});
+app.get("/leaderboard", (req, res) => {
+    let selection = db.prepare(`
+        SELECT * FROM users
+        WHERE rickrolls > 0
+        `);
+    let users = selection.all();
+    console.log("users: " + users);
+    console.log("type of users: " + typeof(users));
+    res.json(users);
 });
 httpServer.listen(6767);

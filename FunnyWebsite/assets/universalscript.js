@@ -5,13 +5,13 @@ function loadFile(file, element) // string file path, string element id (return 
 }
 
 // COOKIES
-// persistent cookie goes away when browser closes
-function addPersistentCookie(name, value)
+// session cookie goes away when browser closes
+function addSessionCookie(name, value)
 {
     document.cookie = name + "=" + value;
 }
-// session cookie goes away when time expires
-function addSessionCookie(name, value, days)
+// persistent cookie goes away when time expires
+function addPersistentCookie(name, value, days)
 {
     let date = new Date();
     date.setTime(date.getTime() + (days*1000*60*60*24)); // milliseconds to days
@@ -79,8 +79,8 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
                 document.getElementById('signed-in').classList.remove("hidden");
                 document.getElementById('sign-in').classList.add("hidden");
                 document.getElementById('signed-in-message').innerText = "Signed in as: " + usernamestr;
-                addPersistentCookie("username", response.username);
-                addPersistentCookie("id", response.id);
+                addSessionCookie("username", response.username);
+                addSessionCookie("id", response.id);
                 console.log("cookie username: " + getCookieValue("username"));
             } else {
                 document.getElementById('login-failed').classList.remove("hidden"); 

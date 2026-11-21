@@ -9,6 +9,8 @@
     flex-direction: row;
     justify-content: space-around;
     align-content: center;
+    background-color: lightskyblue;
+    padding: 5px 0px;
 }
 #leaderboard
 {
