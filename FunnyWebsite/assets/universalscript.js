@@ -113,4 +113,19 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
     assignButtonToPage('walk-button', "/walk");
     assignButtonToPage('math-button', "/math");
     assignButtonToPage('tag-button', "/tag");
+
+    // LOGO CLICKING AND SCRAMBLING
+    logo = document.getElementById("logo");
+    function randomizeLogo(){
+        if (Math.random() < 0.01){
+            logo.src = "/static/JUMP.png";
+            setTimeout(randomizeLogo, 1000);
+        } else {
+            logo.src = "/static/CSHSlogo" + Math.floor(Math.random()*12 + 1) + ".png"
+        }
+    }
+    logo.addEventListener('click', () => {
+        randomizeLogo();
+    });
+    setInterval(randomizeLogo, 15000);
 });
