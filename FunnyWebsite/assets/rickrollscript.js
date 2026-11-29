@@ -1,3 +1,19 @@
+function getCookieValue(name)
+{
+    let cookieList = decodeURIComponent(document.cookie);
+    let cookieArray = cookieList.split(";");
+    // console.log("cookie array: " + cookieArray);
+    for (let i = 0; i < cookieArray.length; i++)
+    {
+        let cookie = cookieArray[i];
+        let index = cookie.indexOf(name);
+        if (index >= 0)
+        {
+            return cookie.substring(name.length + index + 1);
+        }
+    }
+    return null;
+}
 const url = window.location.href;
 let index = url.indexOf("?id=");
 if (index < 0){
@@ -7,10 +23,12 @@ const id = url.substring(index + 4);
 const json = {
     id: id
 };
-fetch("/rolled", {
-    method: "POST", 
-    headers: {"Content-Type": "application/json"}, 
-    body: JSON.stringify(json)
-}).then(rawresponse => rawresponse.json()).then(response => {
-    document.getElementById('message').innerText += " " + response.username;
-});
+if (getCookieValue("id") != id){
+    fetch("/rolled", {
+        method: "POST", 
+        headers: {"Content-Type": "application/json"}, 
+        body: JSON.stringify(json)
+    }).then(rawresponse => rawresponse.json()).then(response => {
+        document.getElementById('message').innerText += " " + response.username;
+    });
+}
