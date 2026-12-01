@@ -63,12 +63,14 @@ loadFile("/static/universaltop.html", 'top-placeholder').then(() =>
             username: usernamestr,
             password: passwordstr
         }
+        passwordstr = ""; // immediately stop storing after used
         fetch("/submit", {
             method: "POST", 
             headers: {"Content-Type": "application/json"}, 
             body: JSON.stringify(json)
         }).then(rawresponse => {console.log("raw response: " + rawresponse); return rawresponse.json()}).then(response =>
         {
+            json = {}; // once again
             console.log("response json: " + JSON.stringify(response));
             console.log(typeof(response));
             console.log("accepted: " + response.accepted);
