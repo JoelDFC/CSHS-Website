@@ -14,6 +14,10 @@ function getCookieValue(name)
     }
     return null;
 }
+// unmute video if user clicks anywhere on the page
+document.body.addEventListener( 'click', () => {
+    document.getElementById('video').muted = false;
+});
 const url = window.location.href;
 let index = url.indexOf("?id=");
 if (index < 0){
