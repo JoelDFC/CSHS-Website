@@ -58,6 +58,7 @@ async function login(username, password) // returns json with accepted (boolean)
             VALUES (?, ?, 0)
             `);
         insertion.run(username, await hash(password));
+        password = "";
         console.log("login accepted - user created");
         let idSelection = db.prepare(`
             SELECT *
@@ -79,9 +80,9 @@ async function login(username, password) // returns json with accepted (boolean)
             `);
         let user = idSelection.get(username);
         console.log("stored hash: " + user.hash);
-        console.log("entered password: " + password);
         if (await verify(user.hash, password)){
             console.log("login accepted - user exists");
+            password = "";
             return {
                 accepted: 1,
                 username: username,
@@ -90,6 +91,7 @@ async function login(username, password) // returns json with accepted (boolean)
         } else {
             //incorrect password
             console.log("login rejected");
+            password = "";
             return {
                 accepted: 0
             };
@@ -125,7 +127,6 @@ app.get("/get-pushed", (req, res) => {
 
 app.post("/submit", async (req, res) => {
     loginJSON = await login(req.body.username, req.body.password);
-    console.log("login JSON: " + JSON.stringify(loginJSON));
     res.json({
         accepted: loginJSON.accepted,
         id: loginJSON.id,
