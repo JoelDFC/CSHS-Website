@@ -9,6 +9,7 @@ app.use(express.json());
 const httpServer = createServer(app);
 
 app.use("/static", express.static("assets"));
+console.log("express initialized");
 
 // SQLITE
 const Database = require("better-sqlite3");
@@ -21,6 +22,7 @@ db.exec(`
     rickrolls INTEGER
     )
 `);
+console.log("sqlite initialized");
 
 // ARGON2
 const argon2 = require("argon2");
@@ -31,6 +33,7 @@ hashSettings =
     timeCost: 3, // # of iterations
     parallelism: 1 // threads
 }
+console.log("argon2 initialized");
 async function hash(password) // string input & output
 {
     return await argon2.hash(password, hashSettings);
