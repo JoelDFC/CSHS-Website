@@ -13,7 +13,9 @@ console.log("express initialized");
 
 // SQLITE
 const Database = require("better-sqlite3");
+console.log("sqlite imported");
 const db = new Database("users.db");
+console.log("database created");
 db.exec(`
     CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
