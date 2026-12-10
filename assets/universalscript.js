@@ -38,7 +38,7 @@ function deleteCookie(name)
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }
 
-loadFile("/assets/universaltop.html", 'top-placeholder').then(() => 
+loadFile("./assets/universaltop.html", 'top-placeholder').then(() => 
 {
     // stuff that happens after the page is fully loaded
 
@@ -120,10 +120,10 @@ loadFile("/assets/universaltop.html", 'top-placeholder').then(() =>
     logo = document.getElementById("logo");
     function randomizeLogo(){
         if (Math.random() < 0.01){
-            logo.src = "/assets/JUMP.png";
+            logo.src = "./assets/JUMP.png";
             setTimeout(randomizeLogo, 1000);
         } else {
-            logo.src = "/assets/CSHSlogo" + Math.floor(Math.random()*12 + 1) + ".png"
+            logo.src = "./assets/CSHSlogo" + Math.floor(Math.random()*12 + 1) + ".png"
         }
     }
     logo.addEventListener('click', () => {
