@@ -8,7 +8,7 @@ const app = express();
 app.use(express.json());
 const httpServer = createServer(app);
 
-app.use("/assets", express.static("assets"));
+app.use("./assets", express.static("assets"));
 console.log("express initialized");
 
 // SQLITE
