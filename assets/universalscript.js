@@ -110,11 +110,11 @@ loadFile("./assets/universaltop.html", 'top-placeholder').then(() =>
         });
     }
     assignButtonToPage('home-button', "/");
-    assignButtonToPage('joel-button', "/joel");
-    assignButtonToPage('cad-button', "/cad");
-    assignButtonToPage('walk-button', "/walk");
-    assignButtonToPage('math-button', "/math");
-    assignButtonToPage('tag-button', "/tag");
+    assignButtonToPage('joel-button', "./joel");
+    assignButtonToPage('cad-button', "./cad");
+    assignButtonToPage('walk-button', "./walk");
+    assignButtonToPage('math-button', "./math");
+    assignButtonToPage('tag-button', "./tag");
 
     // LOGO CLICKING AND SCRAMBLING
     logo = document.getElementById("logo");
