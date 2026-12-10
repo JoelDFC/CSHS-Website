@@ -101,7 +101,7 @@ loadFile("/assets/universaltop.html", 'top-placeholder').then(() =>
     });
 
 
-    // NAV BUTTONS
+    // NAV BUTTONS for top bar
     function assignButtonToPage(id, page)
     {
         let button = document.getElementById(id);
