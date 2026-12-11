@@ -122,10 +122,10 @@ loadFile("./assets/universaltop.html", 'top-placeholder').then(() =>
     logo = document.getElementById("logo");
     function randomizeLogo(){
         if (Math.random() < 0.01){
-            logo.src = "./assets/JUMP.png";
+            logo.src = "./assets/logos/JUMP.png";
             setTimeout(randomizeLogo, 1000);
         } else {
-            logo.src = "./assets/CSHSlogo" + Math.floor(Math.random()*12 + 1) + ".png"
+            logo.src = "./assets/logos/CSHSlogo" + Math.floor(Math.random()*12 + 1) + ".png"
         }
     }
     logo.addEventListener('click', () => {
