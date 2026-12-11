@@ -119,9 +119,10 @@ loadFile("./assets/universaltop.html", 'top-placeholder').then(() =>
     assignButtonToPage('tag-button', "tag");
 
     // LOGO CLICKING AND SCRAMBLING
+    const jumpchance = 0.01;
     logo = document.getElementById("logo");
     function randomizeLogo(){
-        if (Math.random() < 0.01){
+        if (Math.random() < jumpchance){
             logo.src = "./assets/logos/JUMP.png";
             setTimeout(randomizeLogo, 1000);
         } else {
