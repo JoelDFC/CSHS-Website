@@ -1,14 +1,12 @@
 instructions to run server on windows:
 execute the startserver.bat file
-it goes to the directory where the file was run from
-then nodes the server.js file.
+it nodes the server.js file.
 once run, the server exists in the created command prompt 
 so it will terminate if you close it
 to access the site, visit http://localhost:6767
 
 to run it on the codespaces:
 go to terminal and run
-cd FunnyWebsite
 node server.js
 then it will popup on the bottom right
 that it was started
