@@ -106,15 +106,17 @@ loadFile("./assets/universaltop.html", 'top-placeholder').then(() =>
     {
         let button = document.getElementById(id);
         button.addEventListener('click', () => {
-            window.location.assign(page);
+            pages = window.location.pathname.split("/");
+            pages[pages.length - 1] = page;
+            window.location.assign(pages.join("/"));
         });
     }
-    assignButtonToPage('home-button', "/");
-    assignButtonToPage('joel-button', "./joel");
-    assignButtonToPage('cad-button', "./cad");
-    assignButtonToPage('walk-button', "./walk");
-    assignButtonToPage('math-button', "./math");
-    assignButtonToPage('tag-button', "./tag");
+    assignButtonToPage('home-button', "");
+    assignButtonToPage('joel-button', "joel");
+    assignButtonToPage('cad-button', "cad");
+    assignButtonToPage('walk-button', "walk");
+    assignButtonToPage('math-button', "math");
+    assignButtonToPage('tag-button', "tag");
 
     // LOGO CLICKING AND SCRAMBLING
     logo = document.getElementById("logo");
