@@ -12,17 +12,34 @@
 
 <body>
 <div id="top-placeholder"></div>
-<h1 id="cad-header"></h1>
-<!-- small: cube, fibonacci spiral,  large: sin rotation, -->
-<iframe src="https://www.desmos.com/calculator/dankskcarx?embed" width="300" height="300" frameborder=0></iframe>
-<iframe src="https://www.desmos.com/calculator/89qfmfjbzs?embed" width="300" height="300" frameborder=0></iframe>
-<iframe src="https://www.desmos.com/calculator/z7mtat7slg?embed" width="500" height="500" frameborder=0></iframe>
-<iframe src="https://www.desmos.com/calculator/ugxx0kqwz5?embed" width="500" height="500" frameborder=0></iframe>
-<iframe src="https://www.desmos.com/calculator/o2ljacwhbe?embed" width="500" height="500" frameborder=0></iframe>
+<div id="header">
+    <h1 style="font-size: 30; margin: 3px;">Cadmon's super nifteresting webpage</h1>
+    <div id="nav-header">
+        <button id="desmos-button" class="cadnav">Desmos gallery</button>
+        <button id="canvas-button" class="cadnav">Canvas game</button>
+        <button id="links-button" class="cadnav">Links</button>
+    </div>
+</div>
 
-<h1>Links</h1>
-<a href="https://plays.org/pickle-and-peanut-mjart-mart-madness/">mjart</a>
+<div id="desmos-gallery" class="hidden">
+    <h1>Desmos gallery</h1>
+    <!-- small: cube, fibonacci spiral,  large: sin rotation, -->
+    <iframe src="https://www.desmos.com/calculator/dankskcarx?embed" width="300" height="300" frameborder=0></iframe>
+    <iframe src="https://www.desmos.com/calculator/89qfmfjbzs?embed" width="300" height="300" frameborder=0></iframe>
+    <iframe src="https://www.desmos.com/calculator/z7mtat7slg?embed" width="500" height="500" frameborder=0></iframe>
+    <iframe src="https://www.desmos.com/calculator/ugxx0kqwz5?embed" width="500" height="500" frameborder=0></iframe>
+    <iframe src="https://www.desmos.com/calculator/o2ljacwhbe?embed" width="500" height="500" frameborder=0></iframe>
+</div>
 
-<canvas id="canvas" width="80vh" height="80vh"></canvas>
+<div id="links" class="hidden">
+    <h1>Links</h1>
+    <a href="https://plays.org/pickle-and-peanut-mjart-mart-madness/">mjart</a>
+</div>
+
+<div id="canvas-game">
+    <h1>canvas game</h1>
+    <canvas id="canvas"></canvas>
+</div>
+
 </body>
 </html>

@@ -14,6 +14,10 @@ function getCookieValue(name)
     }
     return null;
 }
+function deleteCookie(name)
+{
+    document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+}
 // unmute video if user clicks anywhere on the page
 document.body.addEventListener( 'click', () => {
     document.getElementById('video').muted = false;

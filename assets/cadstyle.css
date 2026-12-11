@@ -2,5 +2,27 @@ iframe {
     border: 1px solid #ccc;
 }
 #canvas {
+    width: 80vh;
+    height: 80vh;
     border: 1px solid #676767;
+}
+#nav-header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 2px;
+}
+.cadnav {
+    border-radius: 3px;
+    background-color: lightgreen;
+    border: 2px solid black;
+    font-size: 20px;
+}
+#header {
+    background-color: purple;
+    text-align: center;
+    padding: 2px;
+}
+.hidden {
+    display: none;
 }
