@@ -14,7 +14,16 @@ function getCookieValue(name)
     }
     return null;
 }
-
+function getpath(){
+    let pages = window.location.pathname.split("/");
+    pages.pop()
+    return pages.join("/");
+}
+function mergepath(end){
+    let pages = window.location.pathname.split("/");
+    pages[pages.length - 1] = end;
+    return pages.join("/");
+}
 const linkbutton = document.getElementById('link-button');
 linkbutton.addEventListener('click', () => 
 {
@@ -40,7 +49,7 @@ function fillTable(data){
     }
 }
 
-fetch("/leaderboard").then(rawresponse => rawresponse.json()).then(response => {
+fetch(mergepath("leaderboard")).then(rawresponse => rawresponse.json()).then(response => {
     console.log(response);
     console.log(typeof(response));
     fillTable(response);

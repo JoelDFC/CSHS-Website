@@ -18,8 +18,21 @@ function deleteCookie(name)
 {
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }
-// unmute video if user clicks anywhere on the page
-document.body.addEventListener( 'click', () => {
+function getpath(){
+    let pages = window.location.pathname.split("/");
+    pages.pop()
+    return pages.join("/");
+}
+function mergepath(end){
+    let pages = window.location.pathname.split("/");
+    pages[pages.length - 1] = end;
+    return pages.join("/");
+}
+
+
+
+// unmute video if user clicks on the page
+document.body.addEventListener('click', () => {
     document.getElementById('video').muted = false;
 });
 const url = window.location.href;
@@ -32,7 +45,7 @@ const json = {
     id: id
 };
 if (getCookieValue("id") != id){
-    fetch("/rolled", {
+    fetch(mergepath("rolled"), {
         method: "POST", 
         headers: {"Content-Type": "application/json"}, 
         body: JSON.stringify(json)

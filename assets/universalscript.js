@@ -38,6 +38,8 @@ function deleteCookie(name)
     document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
 }
 
+
+
 loadFile("./assets/universaltop.html", 'top-placeholder').then(() => 
 {
     // stuff that happens after the page is fully loaded
@@ -96,19 +98,26 @@ loadFile("./assets/universaltop.html", 'top-placeholder').then(() =>
     signoutbutton.addEventListener('click', () => {
         document.getElementById('sign-in').classList.remove("hidden");
         document.getElementById('signed-in').classList.add("hidden");
-        deleteCookie("username");
-        deleteCookie("id");
+        //deleteCookie("username");
+        //deleteCookie("id");
     });
 
-
+    function getpath(){
+    let pages = window.location.pathname.split("/");
+    pages.pop()
+    return pages.join("/");
+    }
+    function mergepath(end){
+        let pages = window.location.pathname.split("/");
+        pages[pages.length - 1] = end;
+        return pages.join("/");
+    }
     // NAV BUTTONS for top bar
     function assignButtonToPage(id, page)
     {
         let button = document.getElementById(id);
         button.addEventListener('click', () => {
-            pages = window.location.pathname.split("/");
-            pages[pages.length - 1] = page;
-            window.location.assign(pages.join("/"));
+            window.location.assign(mergepath(page));
         });
     }
     assignButtonToPage('home-button', "");
