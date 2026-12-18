@@ -51,9 +51,7 @@ function assignButtonToPage(id, page)
     {
         let button = document.getElementById(id);
         button.addEventListener('click', () => {
-            pages = window.location.pathname.split("/");
-            pages[pages.length - 1] = page;
-            window.location.assign(pages.join("/"));
+            window.location.assign(mergepath(page));
         });
     }
 assignButtonToPage('rickroll-leaderboard', "rickrollinationisms");
