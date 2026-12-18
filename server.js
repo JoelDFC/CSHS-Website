@@ -100,31 +100,19 @@ async function login(username, password) // returns json with accepted (boolean)
     }
 }
 
-
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "index.html"));
-});
-app.get("/joel", (req, res) => {
-    res.sendFile(path.join(__dirname, "joel.html"));
-});
-app.get("/cad", (req, res) => {
-    res.sendFile(path.join(__dirname, "cad.html"));
-});
-app.get("/walk", (req, res) => {
-    res.sendFile(path.join(__dirname, "walk.html"));
-});
-app.get("/math", (req, res) => {
-    res.sendFile(path.join(__dirname, "math.html"));
-});
-app.get("/tag", (req, res) => {
-    res.sendFile(path.join(__dirname, "tag.html"));
-});
-app.get("/rickrollinationisms", (req, res) => {
-    res.sendFile(path.join(__dirname, "rickrollinationisms.html"));
-});
-app.get("/get-pushed", (req, res) => {
-    res.sendFile(path.join(__dirname, "rickroll.html"));
-});
+function mapPageToHTML(page, file){
+    app.get(page, (req, res) => {
+        res.sendFile(path.join(__dirname, file));
+    });
+}
+mapPageToHTML("/", "index.html")
+mapPageToHTML("/joel", "joel.html")
+mapPageToHTML("/cad", "cad.html")
+mapPageToHTML("/walk", "walk.html")
+mapPageToHTML("/math", "math.html")
+mapPageToHTML("/tag", "tag.html")
+mapPageToHTML("/rickrollinationisms")
+mapPageToHTML("/get-pushed", "rickroll.html")
 
 app.post("/submit", async (req, res) => {
     loginJSON = await login(req.body.username, req.body.password);
