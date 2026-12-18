@@ -120,7 +120,7 @@ app.get("/tag", (req, res) => {
     res.sendFile(path.join(__dirname, "tag.html"));
 });
 app.get("/rickrollinationisms", (req, res) => {
-    res.sendFile(path.join(__dirname, "rick.html"));
+    res.sendFile(path.join(__dirname, "rickrollinationisms.html"));
 });
 app.get("/get-pushed", (req, res) => {
     res.sendFile(path.join(__dirname, "rickroll.html"));
